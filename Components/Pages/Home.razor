@@ -1,0 +1,64 @@
+﻿@page "/"
+@using System.ComponentModel.DataAnnotations;
+@using System.Diagnostics;
+
+<div class="container mt-4">
+    <h1>Zinsrechner</h1>
+    
+    <EditForm Model="@_calculatorModel" OnValidSubmit="CalculateInterest">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label for="startCapital" class="form-label">Startkapital (€)</label>
+            <InputNumber id="startCapital" class="form-control" @bind-Value="_calculatorModel.StartCapital" ParsingErrorMessage="Start Kapitial muss eine Zahl sein." />
+            <ValidationMessage For="() => _calculatorModel.StartCapital" />
+        </div>
+
+        <div class="mb-3">
+            <label for="interestRate" class="form-label">Zinssatz (%)</label>
+            <InputNumber id="interestRate" class="form-control" @bind-Value="_calculatorModel.InterestRate" ErrorMessage="Zinssatz muss eine Zahl sein." />
+            <ValidationMessage For="() => _calculatorModel.InterestRate" />
+        </div>
+
+        <div class="mb-3">
+            <label for="duration" class="form-label">Laufzeit (Jahre)</label>
+            <InputNumber id="duration" class="form-control" @bind-Value="_calculatorModel.Duration" ParsingErrorMessage="Dauer muss eine Zahl sein." />
+            <ValidationMessage For="() => _calculatorModel.Duration" />
+        </div>
+
+        <div class="mb-3">
+            <label for="finalCapital" class="form-label">Endkapital (€)</label>
+            <input id="finalCapital" class="form-control" value="@_calculatorModel.FinalCapital.ToString("F2")" readonly />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Berechnen</button>
+    </EditForm>
+</div>
+
+@code {
+    private CalculatorModel _calculatorModel = new();
+
+    private void CalculateInterest()
+    {
+        _calculatorModel.FinalCapital = _calculatorModel.StartCapital * 
+            Math.Pow(1 + (_calculatorModel.InterestRate / 100), _calculatorModel.Duration);
+    }
+
+    private class CalculatorModel
+    {
+        [Required(ErrorMessage = "Bitte geben Sie das Startkapital ein.")]
+        [Range(0.01f, double.MaxValue, ErrorMessage = "Das Startkapital muss größer als 0 sein.")]
+        public double StartCapital { get; set; }
+
+        [Required(ErrorMessage = "Bitte geben Sie den Zinssatz ein.")]
+        [Range(0.01f, 100f, ErrorMessage = "Der Zinssatz muss zwischen 0.01 und 100 liegen.")]
+        public double InterestRate { get; set; }
+
+        [Required(ErrorMessage = "Bitte geben Sie die Laufzeit in Jahren ein.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Die Laufzeit muss mindestens 1 Jahr betragen.")]
+        public int Duration { get; set; }
+
+        public double FinalCapital { get; set; }
+    }
+}
