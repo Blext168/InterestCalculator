@@ -71,6 +71,23 @@ h1:focus {
     display: none;
 }
 
+.custom-btn {
+    background: linear-gradient(90deg, #1A237E, #673AB7, #4A148C);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+}
+
+    .custom-btn:hover {
+        background: linear-gradient(90deg, #4A148C, #673AB7, #1A237E);
+        transform: scale(1.05);
+        color: white;
+    }
+
 @supports (-webkit-touch-callout: none) {
     .status-bar-safe-area {
         display: flex;
